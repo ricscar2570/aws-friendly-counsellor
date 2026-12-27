@@ -153,7 +153,7 @@ Resources:
           TemporaryPasswordValidityDays: 7
       UserAttributeUpdateSettings:
         AttributesRequireVerificationBeforeUpdate: [email]
-      Tags:
+      UserPoolTags:
         Application: AWSFriendlyCounsellor
         Environment: !Ref EnvironmentName
         DataClassification: Confidential
@@ -300,7 +300,6 @@ Resources:
 
   AnalyzeFunctionLogGroup:
     Type: AWS::Logs::LogGroup
-    DependsOn: AnalyzeFunction
     DeletionPolicy: Retain
     UpdateReplacePolicy: Retain
     Properties:

@@ -1,5 +1,22 @@
 # AWS Friendly Counsellor
 
+## Cloud cost engineering · FinOps v1
+
+The [companion PWA](https://github.com/ricscar2570/AWSFriendlyCounsellor) streams CUR exports and downloads signed, aggregated decimal amounts. In its FinOps view, select **Export batch**. Keep billing files outside source control. The legacy root API and template are preserved under archive/legacy. Deployment continues to use infra/sam.
+
+From this directory after make install, use a dedicated local SQLite file per owner and billing scope.
+
+```sh
+mkdir -p .local
+export PYTHONPATH=apps/api/src
+python -m aws_friendly_counsellor.services.ledger .local/cost.db demo-01 examples/costs.json
+make validate
+```
+
+Retrying with the same ID and equivalent rows is a no-op, even after reordering. Changed content under the same ID or identical content under another ID fails atomically. Use disjoint inputs. Partially overlapping exports are not deduplicated. Ingestion appends under a write transaction and recomputes the full report on readback. For corrections, rebuild a fresh database from approved exports. SQLite contains plaintext service aggregates. Restrict its permissions.
+
+POST /api/v1/finops/reconcile uses the existing API authorization dependency, accepts 1–10,000 rows per request and returns a stateless report without calling billing APIs. See [request](examples/costs.json), [expected report](examples/report.json) and [OpenAPI](packages/contracts/openapi/v1/openapi.json). Amounts are decimal strings (18 integer and 12 fractional digits maximum), grouped by currency and estimate status. Net equals charges plus signed credits. No FX conversion. Service totals and daily totals must independently reconcile. The latest month is extrapolated linearly only for actuals with uninterrupted coverage from day one, rounded half away from zero at 12 places. This assumes each supplied day is complete. An anomaly requires daily service net strictly above twice its positive trailing seven-calendar-day mean, with all seven dates present. Treat these signals as review prompts. Neither a projection nor an anomaly establishes realized savings.
+
 AWS Friendly Counsellor is evolving from a deterministic AWS planning API into a transparent advisory SaaS. This repository is the **M1.4 managed identity, tenant authorization, durable audit, threat-model, and supply-chain-evidence milestone**.
 
 ## Milestone status
