@@ -55,3 +55,16 @@ def test_idempotent_concurrent_append(tmp_path):
         with pytest.raises(ValueError):
             ingest(path, key, data)
     assert ingest(path, "b", other)["report"]["groups"][1]["net"] == "16"
+
+
+def test_local_browser_headers_are_isolated(monkeypatch):
+    from aws_friendly_counsellor.main import create_app
+    headers = {"Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST",
+               "Access-Control-Request-Headers": "content-type,x-debug-subject,x-debug-username,x-request-id"}
+    for env, status in [("local", 200), ("dev", 400), ("staging", 400), ("production", 400)]:
+        monkeypatch.setenv("APP_ENVIRONMENT", env)
+        browser = TestClient(create_app())
+        assert browser.options(route, headers=headers).status_code == status
+        if env != "local":
+            assert browser.post(route, json=batch.model_dump(),
+                                headers={"X-Debug-Subject": "tester"}).status_code == 401
