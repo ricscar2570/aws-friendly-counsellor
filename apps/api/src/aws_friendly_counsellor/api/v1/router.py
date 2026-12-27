@@ -16,6 +16,7 @@ from aws_friendly_counsellor_contracts import (
 from ...application.analysis_pipeline import run_analysis_pipeline
 from ...application.analysis_service import build_analysis_result
 from ...security.auth import authorize_request
+from ...services.finops import Batch, Report, summarize
 from ...services.iac_generator import generate_iac
 from ...services.narrative_generator import generate_narrative_analysis
 from .common import ERROR_RESPONSES, request_id, response_metadata
@@ -141,3 +142,9 @@ async def generate_narrative(
     except Exception:
         logger.exception("Narrative request failed request_id=%s", request_id(request))
         raise HTTPException(status_code=500, detail="Narrative generation failed")
+
+
+@v1_router.post("/finops/reconcile", response_model=Report, responses=ERROR_RESPONSES,
+                summary="Reconcile normalized costs without storing billing data")
+def reconcile(batch: Batch, _: object = Depends(authorize_request)) -> Report:
+    return summarize(batch.rows)

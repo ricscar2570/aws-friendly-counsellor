@@ -14,6 +14,7 @@ from .core.config import settings
 from .core.errors import install_exception_handlers
 from .core.request_context import resolve_request_id
 from .infrastructure.persistence import get_store
+from .security.auth import _local_identity_enabled
 
 
 def create_app() -> FastAPI:
@@ -36,7 +37,8 @@ def create_app() -> FastAPI:
         allow_origins=list(settings.allowed_origins),
         allow_credentials=False,
         allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-Tenant-ID"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-Tenant-ID"]
+        + (["X-Debug-Subject", "X-Debug-Username"] if _local_identity_enabled() else []),
         expose_headers=["X-Request-ID", "X-API-Version"],
     )
 

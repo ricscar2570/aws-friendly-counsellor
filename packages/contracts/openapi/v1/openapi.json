@@ -352,6 +352,70 @@
         "title": "AuditEventRecord",
         "type": "object"
       },
+      "Batch": {
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/Cost"
+            },
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Rows",
+            "type": "array"
+          },
+          "version": {
+            "const": "awsfc.cost.v1",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "rows"
+        ],
+        "title": "Batch",
+        "type": "object"
+      },
+      "Cost": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "pattern": "^-?[0-9]{1,18}(\\.[0-9]{1,12})?$",
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "date": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "title": "Date",
+            "type": "string"
+          },
+          "estimated": {
+            "default": false,
+            "title": "Estimated",
+            "type": "boolean"
+          },
+          "service": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Service",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "service",
+          "currency",
+          "amount"
+        ],
+        "title": "Cost",
+        "type": "object"
+      },
       "CostAnalysis": {
         "additionalProperties": false,
         "properties": {
@@ -536,6 +600,35 @@
           "error"
         ],
         "title": "ErrorResponse",
+        "type": "object"
+      },
+      "Finding": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string"
+          },
+          "prior_seven_total": {
+            "title": "Prior Seven Total",
+            "type": "string"
+          },
+          "service": {
+            "title": "Service",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "service",
+          "amount",
+          "prior_seven_total"
+        ],
+        "title": "Finding",
         "type": "object"
       },
       "GuideIntroduction": {
@@ -1268,6 +1361,29 @@
         "title": "ProjectUpdateRequest",
         "type": "object"
       },
+      "Report": {
+        "additionalProperties": false,
+        "properties": {
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/Summary"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "version": {
+            "const": "awsfc.report.v1",
+            "default": "awsfc.report.v1",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "groups"
+        ],
+        "title": "Report",
+        "type": "object"
+      },
       "ResponseMetadata": {
         "additionalProperties": false,
         "properties": {
@@ -1408,6 +1524,73 @@
           "region"
         ],
         "title": "ServiceRecommendation",
+        "type": "object"
+      },
+      "Summary": {
+        "additionalProperties": false,
+        "properties": {
+          "anomalies": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Anomalies",
+            "type": "array"
+          },
+          "charges": {
+            "title": "Charges",
+            "type": "string"
+          },
+          "credits": {
+            "title": "Credits",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "estimated": {
+            "title": "Estimated",
+            "type": "boolean"
+          },
+          "forecast_month": {
+            "title": "Forecast Month",
+            "type": "string"
+          },
+          "net": {
+            "title": "Net",
+            "type": "string"
+          },
+          "projection": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projection"
+          },
+          "services": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Services",
+            "type": "object"
+          }
+        },
+        "required": [
+          "currency",
+          "estimated",
+          "net",
+          "credits",
+          "charges",
+          "services",
+          "forecast_month",
+          "projection",
+          "anomalies"
+        ],
+        "title": "Summary",
         "type": "object"
       },
       "TenantCreateRequest": {
@@ -1872,6 +2055,117 @@
           }
         },
         "summary": "Analyze a project and recommend an AWS baseline",
+        "tags": [
+          "planning-v1"
+        ]
+      }
+    },
+    "/api/v1/finops/reconcile": {
+      "post": {
+        "operationId": "reconcile_api_v1_finops_reconcile_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Batch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bearer authentication is required."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authenticated identity lacks permission."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource was not found."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource state conflict."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unexpected processing failure."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service is not configured."
+          }
+        },
+        "summary": "Reconcile normalized costs without storing billing data",
         "tags": [
           "planning-v1"
         ]

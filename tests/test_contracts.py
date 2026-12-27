@@ -14,6 +14,7 @@ def test_openapi_exposes_versioned_planning_and_persistence_paths():
     planning_paths = {path for path in schema["paths"] if path.startswith("/api/")}
     assert planning_paths == {
         "/api/v1/analyze",
+        "/api/v1/finops/reconcile",
         "/api/v1/iac",
         "/api/v1/narrative",
         "/api/v1/tenants",
