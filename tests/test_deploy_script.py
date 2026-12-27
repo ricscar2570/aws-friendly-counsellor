@@ -25,7 +25,7 @@ def _fake_sam(tmp_path: Path) -> tuple[Path, dict[str, str]]:
             "PATH": f"{bin_dir}:{env['PATH']}",
             "SAM_TEST_LOG": str(log),
             "RELEASE_VERSION": "v3.5.0",
-            "GIT_SHA": "a" * 40,
+            "GIT_SHA": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "ALLOWED_ORIGINS": "https://example.test",
             "SAM_ARTIFACT_BUCKET": "artifact-bucket",
             "CLOUDFORMATION_EXECUTION_ROLE_ARN": "arn:aws:iam::123456789012:role/cfn",
@@ -99,3 +99,12 @@ def test_deploy_script_rejects_non_semantic_production_release(tmp_path):
     )
     assert completed.returncode != 0
     assert "expected a semantic version tag" in completed.stderr
+
+
+def test_deploy_script_rejects_mismatched_commit(tmp_path):
+    log, env = _fake_sam(tmp_path)
+    env["GIT_SHA"] = "b" * 40 if env["GIT_SHA"] != "b" * 40 else "a" * 40
+    result = subprocess.run([str(SCRIPT), "production"], cwd=ROOT, env=env,
+                            text=True, capture_output=True)
+    assert result.returncode == 2 and "does not match" in result.stderr
+    assert not log.exists()
