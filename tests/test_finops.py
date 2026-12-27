@@ -68,3 +68,18 @@ def test_local_browser_headers_are_isolated(monkeypatch):
         if env != "local":
             assert browser.post(route, json=batch.model_dump(),
                                 headers={"X-Debug-Subject": "tester"}).status_code == 401
+
+
+def test_scale_contract_and_strict_batch_limit():
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location("benchmark_finops", folder.parent / "scripts" / "benchmark_finops.py")
+    benchmark = module_from_spec(spec)
+    spec.loader.exec_module(benchmark)
+    payload = {"version": "awsfc.cost.v1", "rows": list(benchmark.rows(0))}
+    assert len(payload["rows"]) == 10000
+    response = client.post(route, json=payload)
+    assert response.status_code == 200
+    assert benchmark.digest(response.json()) == json.loads((folder / "scale-digests.json").read_text())["100"]
+    payload["rows"].append(payload["rows"][0])
+    assert client.post(route, json=payload).status_code == 422
+    assert client.post(route, json={"version": "awsfc.cost.v1", "rows": []}).status_code == 422

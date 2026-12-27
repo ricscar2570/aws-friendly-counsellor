@@ -1,0 +1,38 @@
+[
+  {
+    "python": "3.12.16",
+    "platform": "linux",
+    "services": 100,
+    "aggregates": 10000,
+    "requests": 1,
+    "rows_per_request": 10000,
+    "asgi_ms": 159,
+    "total_ms": 486,
+    "peak_process_rss_kib": 68364,
+    "report_sha256": "1dcb2e30c6f32f7a7115cc9a6ce04b2328cfb5c1e88993818917c1cd76daa9d2"
+  },
+  {
+    "python": "3.12.16",
+    "platform": "linux",
+    "services": 1000,
+    "aggregates": 100000,
+    "requests": 10,
+    "rows_per_request": 10000,
+    "asgi_ms": 1686,
+    "total_ms": 4144,
+    "peak_process_rss_kib": 94788,
+    "report_sha256": "7866e4f637186d46fddf50582194cb64334f7913fd937523421374f816a38284"
+  },
+  {
+    "python": "3.12.16",
+    "platform": "linux",
+    "services": 10000,
+    "aggregates": 1000000,
+    "requests": 100,
+    "rows_per_request": 10000,
+    "asgi_ms": 18906,
+    "total_ms": 57109,
+    "peak_process_rss_kib": 221548,
+    "report_sha256": "31aaec7d6cc326244a6782b17fab04c2a251c6aac0df8a9d50a3e272f57c3a6c"
+  }
+]
