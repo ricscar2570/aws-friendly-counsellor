@@ -1,9 +1,9 @@
 5b8881870322cb804e283f8a14d13e4982dbbdf0c72c6a2b4f766525ef80f5ee  ./.env.example
 df5c5a789e3eb557f98d167d5f2cfc93fb6c1c9fa6390eb4a3f5771b2f0e2c2b  ./.github/dependabot.yml
 9d26d8f5383e9409f6e44e813d95a268a77c24e2b7e5628f9a4527598865b740  ./.github/workflows/ci.yml
-5e12d9de515cf36eed54ef2c2f7f37d21cd6c26eeaec6d61e446ef304aa39c49  ./.github/workflows/deploy-dev.yml
+fd76da52140dbac0cad7e05274018c64b09285f13cd92149740171b2c7a2f47b  ./.github/workflows/deploy-dev.yml
 447d3e627bf42deb3d78ad5974b1c82cafda9770f5fac31bd7b4fb1d672d05e0  ./.github/workflows/promote-release.yml
-e365c5722d8e4f82b41a68d39daad9a6c6ed251e6173a15ccd84a36b4d422695  ./.github/workflows/release-pipeline.yml
+68d580cf24424f20ecbf78d69073bb282166931b1515e519cf7b8eac7c220660  ./.github/workflows/release-pipeline.yml
 ea20675497de7dbf093b13bfad0f3ab76550c7d86a512c844d49e459c654284a  ./.github/workflows/rollback-release.yml
 1aa33eeb54f518a04252da5a45a6dfde935ae08abaf352e1770ded2c19cc5c1d  ./.gitignore
 7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d  ./.python-version
@@ -11,7 +11,7 @@ ea20675497de7dbf093b13bfad0f3ab76550c7d86a512c844d49e459c654284a  ./.github/work
 e3f6aca1460a8001796b04c34d0e27df10508c38346c1e069a29d80e41905bf9  ./LICENSE
 dd4dfe7513419d63001a9b9abd019a1825efc0993e243c9a5ef2f8fed34d3004  ./Makefile
 b7ea9594b8c5b871aeef0e6cc63a73b6b66c03ce5e9f7c86797c0b3ae0c30180  ./PATCH_MANIFEST.md
-138a3fbe63248a58bdc558ecbb5ee81dd3da81790d418fdbf505851559d0bd44  ./README.md
+3fa9d52d73fa7ba15682d4ae7b6ce133de921cf3feea7f6227eab81004eca6ce  ./README.md
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./apps/__init__.py
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./apps/api/__init__.py
 dcf82f655cc589c76b27492825d6e0df5747a596d8f11f995e72f981158a94cf  ./apps/api/requirements.in
@@ -86,7 +86,7 @@ c19f0672909045618cbfe9513936044b1ee7f125e2d1bd073d12c01af99e6bcd  ./archive/lega
 738161b43ad7c75ad47fe39898b1c16e5678ed6e6b3322e32b44ad82db28d246  ./archive/legacy/template.yaml
 7c65dad7c375ccc28f8f83fc10c0de413ac0c0e731c90866f129866dc27973b7  ./docs/API_VERSIONING.md
 fe249567e16207eb1a70da30728bec1338385f0bd454eafea117b1bcdf90d09e  ./docs/ARCHITECTURE.md
-81f83e31f074b1f940ed5bd24c05bd728ebbd2011746a07dd456d6cc4e7c8bf0  ./docs/CI_CD.md
+3682f7b0f6935946a1f5bd238ea9f0fbac215d3e33d2a583e4c763332e5e902d  ./docs/CI_CD.md
 5aa4ebb0dec463ec64f2bca64db9681fd0acaa1a2e5e69a1bd68e1ba58e29507  ./docs/DATA_MODEL.md
 4e91b70eeaceac2907020223c68dd1a3e3b3f8880c4167b8c5c40983e03e5ca2  ./docs/ENVIRONMENTS.md
 0769501bb2cd6b9577a35c2dc74b259cc74f23fac89c4f42abee4f6f0666578a  ./docs/IDENTITY_AUTHORIZATION.md
@@ -157,7 +157,7 @@ cfb055d8797f1f24ec0cd92ef49c4ba4a9ba9b247f579a5b79bc2aa6ce7ded21  ./scripts/pack
 e05e4e133669682ee194a2e19c2dbd9712eceaf0ad4161996a3e9d6ceb043cde  ./scripts/smoke_test.py
 c8c3646344906aefb5b2b9e307bcf1b4aebad51038ca0363b95328cf531f5187  ./scripts/validate_environment_config.py
 4476f1ff82149268d0bec69bf3f77788d4f712dad1c62cc691e28502daccb03c  ./scripts/validate_release_ref.py
-3f2d39d772e5c3dadbc8cef08b835dcf2cfd4bbf18eecf23c804428828ba9458  ./supply-chain/evidence.sha256
+c86e0e8dfa87f1833a5c46bc20220a7145a611a6d33662db2df2330b72b81aa0  ./supply-chain/evidence.sha256
 4f7d93fee2ed0fa6eafe937536450b2202c2d597fbf7133b197ad86b61d0162f  ./supply-chain/sbom.cdx.json
 476c620eb84a10647dbdba366db50b5ac90cf9696111464c8d9e0e7f1b7304a1  ./tests/conftest.py
 af3af2f27908e624ead0ede0094f6fff5b8fd2aa4d214bbc5d7575c624e1a8b3  ./tests/test_api_v1.py
@@ -170,6 +170,7 @@ c079f99c3421cddac85e6234acbb31a48ee32d11ccdd0dea319c88f0caa4d232  ./tests/test_d
 150ac63ace34fe5c9c6da084e9fe649572d31d31c442642a01bc1779775bed00  ./tests/test_iac_generator.py
 81a1d46514ea871ea3d1f9079a266734011e8136ac43bd68ca39b6680dc44205  ./tests/test_m14_authorization.py
 5267868097672ad0557afc06d8191372e37d9872a4ec54fd037fb2ccebeda462  ./tests/test_m14_operations.py
+0bb10ca235053fa826d89f3beff1bb1646d56357e8f4f47b32d5cd0624902e8b  ./tests/test_manual_delivery.py
 28828aa86c1be94ba22cfc3210431313220e8e9d12c8ac76fcf206ff40761cf5  ./tests/test_persistence_api.py
 7c9a61c9e006e5daa926a60f38690164b5666bb5d1ed79603e2baba472004d1c  ./tests/test_recommender.py
 3deb20dd358fc75d2ecdbe1d1bdc83c85e0452690de322221d3fcdff89c5443e  ./tests/test_repository_structure.py

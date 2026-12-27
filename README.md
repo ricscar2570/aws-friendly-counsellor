@@ -2,12 +2,14 @@
 
 ## Cloud cost engineering · FinOps v1
 
+AWS deployments are manual only. CI runs on pushes and pull requests. See [delivery instructions](docs/CI_CD.md) before starting a deployment, which may incur AWS charges.
 
 ### Local scale validation
 
 Run `python scripts/benchmark_finops.py 10000` after installing development dependencies on Linux or macOS. Smaller service counts of 100 or 1000 are also supported. The script generates signed cost aggregates independently from the companion CSV generator, exercises FastAPI through an in-process test client, compares each response with a direct calculation and verifies the combined report against the same SHA-256 fingerprints used by the PWA. No billing data, AWS account or HTTP listener required.
 
 The [recorded run](examples/scale-results.json) checked **1,000,000 aggregates** in 100 sequential requests of 10,000 rows. Requests took 18.906 seconds in total. The complete harness took 57.109 seconds including data generation, response checks, schema validation and a separate calculation across all rows. Peak process RSS was 216.36 MiB. Measurements are from a shared local Linux environment and exclude deployment, network and SQLite persistence. CI tests the 10,000-row contract and rejects oversized and empty batches. The combined report is a local verification operation. There is no multi-request persistence on this endpoint.
+
 The [companion PWA](https://github.com/ricscar2570/AWSFriendlyCounsellor) streams CUR exports and downloads signed, aggregated decimal amounts. In its FinOps view, select **Export batch**. Keep billing files outside source control. The legacy root API and template are preserved under archive/legacy. Deployment continues to use infra/sam.
 
 From this directory after make install, use a dedicated local SQLite file per owner and billing scope.
@@ -141,7 +143,7 @@ CLOUDFORMATION_EXECUTION_ROLE_ARN=arn:aws:iam::123456789012:role/replace-me \
 
 The dev profile permits Cognito self-registration; staging and production do not. Production enables both DynamoDB and Cognito deletion protection. User pools and DynamoDB data are retained on stack removal/replacement.
 
-Production Lambda artifacts are built with `sam build --use-container` for the arm64 target. Semantic tags build once, then promote that exact artifact through staging and production.
+Production Lambda artifacts are built with `sam build --use-container` for the arm64 target. Manually dispatched releases on semantic tags build once, then promote that exact artifact through staging and production.
 
 ## Delivery model
 

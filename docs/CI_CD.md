@@ -6,11 +6,11 @@ Every push and pull request performs exact dependency installation, Python compi
 
 ## Dev delivery
 
-A push to `main` can deploy the exact commit to dev. GitHub exchanges an OIDC token for temporary AWS credentials, CloudFormation deploys through its separate execution role, and public health/release smoke tests confirm the deployed artifact.
+AWS deployments require a manual workflow dispatch. Pushes, merges and new tags run validation only. To deploy to dev intentionally, dispatch the Deploy dev workflow on the intended ref. AWS charges may apply. GitHub exchanges an OIDC token for temporary AWS credentials, CloudFormation deploys through its separate execution role, and public health/release smoke tests confirm the deployed artifact.
 
 ## Tagged release pipeline
 
-A `vMAJOR.MINOR.PATCH` tag validates the full repository, builds one arm64 SAM artifact, records the exact Git SHA, bundles the committed SBOM/checksum evidence, deploys the same artifact to staging, runs smoke tests, waits for the production environment gate, and promotes the identical artifact to production.
+Manually dispatching the Release pipeline workflow on a `vMAJOR.MINOR.PATCH` tag validates the full repository, builds one arm64 SAM artifact, records the exact Git SHA, bundles the committed SBOM/checksum evidence, deploys the same artifact to staging, runs smoke tests, waits for the production environment gate, and promotes the identical artifact to production.
 
 Environment parameters change at deployment; application code and dependencies do not.
 
